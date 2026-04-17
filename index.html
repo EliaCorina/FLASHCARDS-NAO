@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語 フレーズ — L1～L30</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sakura: #fde8ec;
+    --sakura-mid: #f9c6d0;
+    --rose: #e8728a;
+    --rose-deep: #c94f6a;
+    --mint: #d6f5ee;
+    --teal: #3abf9e;
+    --teal-deep: #259c80;
+    --sand: #fdf6ec;
+    --ink: #2c2340;
+    --ink-light: #5a5070;
+    --gold: #f5a623;
+    --cloud: #ffffff;
+    --shadow: rgba(60,40,80,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fdf0f4 0%, #f0faf7 50%, #fdf6ec 100%);
+    min-height: 100vh;
+    color: var(--ink);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(120deg, var(--rose) 0%, #e86fa0 50%, var(--teal) 100%);
+    color: white;
+    padding: 24px 20px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(200,80,120,0.25);
+  }
+  header h1 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: clamp(22px, 5vw, 34px);
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header p { font-size: 14px; opacity: 0.88; margin-top: 4px; }
+
+  /* ── NAV TABS ── */
+  .nav-bar {
+    display: flex;
+    gap: 6px;
+    padding: 14px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: white;
+    border-bottom: 2px solid var(--sakura-mid);
+    position: sticky;
+    top: 88px;
+    z-index: 90;
+    flex-wrap: nowrap;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border: 2px solid transparent;
+    border-radius: 20px 20px 0 0;
+    background: var(--sakura);
+    color: var(--ink-light);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--sakura-mid); color: var(--rose-deep); }
+  .tab-btn.active {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose-deep);
+    transform: translateY(-2px);
+  }
+
+  /* ── MODE TOGGLE ── */
+  .mode-bar {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    background: white;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #f0e6f0;
+  }
+  .mode-btn {
+    padding: 8px 18px;
+    border: 2px solid var(--rose);
+    border-radius: 25px;
+    background: white;
+    color: var(--rose);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active, .mode-btn:hover {
+    background: var(--rose);
+    color: white;
+  }
+  .progress-info {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+  .sound-toggle {
+    padding: 8px 14px;
+    border: 2px solid var(--teal);
+    border-radius: 25px;
+    background: white;
+    color: var(--teal-deep);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sound-toggle.on { background: var(--teal); color: white; }
+
+  /* ── LIST MODE ── */
+  #list-view { padding: 16px; }
+
+  .lesson-section {
+    margin-bottom: 28px;
+  }
+  .lesson-title {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 18px;
+    color: white;
+    background: linear-gradient(90deg, var(--rose) 0%, #e086aa 100%);
+    padding: 10px 20px;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+  .lesson-title span.num {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .phrase-card {
+    background: white;
+    border: 1px solid #f0e0ea;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: center;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .phrase-card:last-child { border-radius: 0 0 14px 14px; }
+  .phrase-card:not(:last-child) { border-bottom: 1px solid #f8eef4; }
+  .phrase-card:hover { background: #fef8fb; }
+  .phrase-card.mastered { background: #f0fdf8; border-left: 4px solid var(--teal); }
+
+  .phrase-jp {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: clamp(18px, 4vw, 22px);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .phrase-furigana {
+    font-size: clamp(10px, 2vw, 12px);
+    color: var(--rose);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    margin-bottom: 2px;
+    display: block;
+  }
+  .phrase-romaji {
+    font-size: clamp(12px, 2.5vw, 14px);
+    color: var(--teal-deep);
+    font-style: italic;
+    margin-top: 3px;
+  }
+  .phrase-es {
+    font-size: clamp(13px, 3vw, 16px);
+    color: var(--ink-light);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 3px 10px rgba(200,80,120,0.30);
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .play-btn:hover { transform: scale(1.12); box-shadow: 0 5px 16px rgba(200,80,120,0.45); }
+  .play-btn:active { transform: scale(0.95); }
+
+  .master-btn {
+    margin-top: 6px;
+    padding: 4px 12px;
+    border: 1.5px solid var(--teal);
+    border-radius: 12px;
+    background: white;
+    color: var(--teal-deep);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .master-btn:hover, .phrase-card.mastered .master-btn {
+    background: var(--teal);
+    color: white;
+  }
+
+  /* ── FLASHCARD MODE ── */
+  #card-view {
+    padding: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+  }
+  .card-nav button {
+    padding: 10px 20px;
+    border-radius: 22px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-prev { background: var(--sakura-mid); color: var(--rose-deep); }
+  .btn-next { background: var(--rose); color: white; box-shadow: 0 4px 12px rgba(200,80,120,0.3); }
+  .btn-flip { background: var(--teal); color: white; box-shadow: 0 4px 12px rgba(58,191,158,0.3); }
+  .btn-prev:hover { background: var(--sakura); }
+  .btn-next:hover { background: var(--rose-deep); }
+  .btn-flip:hover { background: var(--teal-deep); }
+  .card-counter { font-size: 14px; color: var(--ink-light); font-weight: 700; }
+
+  .flashcard-wrap {
+    width: 100%;
+    max-width: 500px;
+    perspective: 1200px;
+    margin-bottom: 16px;
+  }
+  .flashcard {
+    width: 100%;
+    min-height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0.2,0.2,1);
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    width: 100%;
+    min-height: 300px;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px var(--shadow);
+  }
+  .card-front {
+    background: linear-gradient(145deg, white 0%, #fef4f8 100%);
+    border: 2px solid var(--sakura-mid);
+  }
+  .card-back {
+    background: linear-gradient(145deg, #f0fdf8 0%, #e6faf5 100%);
+    border: 2px solid #b2e8d8;
+    transform: rotateY(180deg);
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+    padding: 4px 12px;
+    background: var(--sakura);
+    border-radius: 10px;
+  }
+  .card-back .card-label { color: var(--teal-deep); background: var(--mint); }
+
+  .card-japanese {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: clamp(22px, 6vw, 34px);
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .card-furigana {
+    font-size: clamp(13px, 3vw, 16px);
+    color: var(--rose);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    margin-bottom: 8px;
+  }
+  .card-romaji {
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--teal-deep);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .card-spanish {
+    font-size: clamp(15px, 4vw, 20px);
+    color: var(--ink-light);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card-lesson-tag {
+    font-size: 12px;
+    color: #aaa;
+    font-weight: 600;
+  }
+
+  .card-play-btn {
+    margin-top: 16px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(200,80,120,0.35);
+    transition: transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-play-btn:hover { transform: scale(1.1); }
+
+  .card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .card-action-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 2px solid;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-known { border-color: var(--teal); color: var(--teal-deep); background: white; }
+  .btn-known:hover { background: var(--teal); color: white; }
+  .btn-again { border-color: var(--rose); color: var(--rose-deep); background: white; }
+  .btn-again:hover { background: var(--rose); color: white; }
+  .btn-shuffle { border-color: var(--gold); color: #b07700; background: white; }
+  .btn-shuffle:hover { background: var(--gold); color: white; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 16px;
+    padding: 12px 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px var(--shadow);
+    margin-top: 8px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--rose); display: block; }
+  .stat-label { font-size: 11px; color: var(--ink-light); font-weight: 600; }
+  .stat-item:nth-child(2) .stat-num { color: var(--teal-deep); }
+  .stat-item:nth-child(3) .stat-num { color: var(--gold); }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    padding: 12px 16px;
+    background: white;
+    border-bottom: 1px solid var(--sakura-mid);
+    position: sticky;
+    top: 140px;
+    z-index: 80;
+  }
+  .search-input {
+    width: 100%;
+    padding: 12px 18px;
+    border: 2px solid var(--sakura-mid);
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fdf8fb;
+  }
+  .search-input:focus { border-color: var(--rose); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    padding: 8px 16px;
+    background: white;
+  }
+  .progress-track {
+    height: 8px;
+    background: var(--sakura);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose) 0%, var(--teal) 100%);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #fef4f8; }
+  ::-webkit-scrollbar-thumb { background: var(--sakura-mid); border-radius: 3px; }
+
+  @media(max-width:480px) {
+    header { padding: 18px 14px 14px; }
+    .phrase-card { padding: 12px; }
+    .card-face { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌸 日本語 フレーズ L1～L30</h1>
+  <p>Minna no Nihongo · Frases con furigana, romaji y audio</p>
+</header>
+
+<!-- TABS -->
+<div class="nav-bar" id="lessonTabs"></div>
+
+<!-- MODE BAR -->
+<div class="mode-bar">
+  <button class="mode-btn active" onclick="setMode('list')">📋 Lista</button>
+  <button class="mode-btn" onclick="setMode('cards')">🃏 Tarjetas</button>
+  <button class="sound-toggle on" id="soundToggle" onclick="toggleSound()">🔊 Audio</button>
+  <span class="progress-info" id="progressInfo">0 / 0 dominadas</span>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap" id="searchWrap">
+  <input class="search-input" id="searchInput" placeholder="🔍 Buscar en japonés, romaji o español…" oninput="doSearch()">
+</div>
+
+<!-- LIST VIEW -->
+<div id="list-view"></div>
+
+<!-- CARD VIEW -->
+<div id="card-view">
+  <div class="card-nav">
+    <button class="card-action-btn btn-shuffle" onclick="shuffleCards()">🔀 Mezclar</button>
+    <span class="card-counter" id="cardCounter">1 / 1</span>
+    <button class="card-action-btn btn-shuffle" onclick="filterUnmastered()">⭐ Sin dominar</button>
+  </div>
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="card-face card-front" id="cardFront"></div>
+      <div class="card-face card-back" id="cardBack"></div>
+    </div>
+  </div>
+  <div class="card-nav" style="margin-top:0">
+    <button class="card-nav button btn-prev" style="padding:10px 20px;border-radius:22px;border:none;font-size:15px;font-weight:700;cursor:pointer;background:#f9c6d0;color:#c94f6a;font-family:'Nunito',sans-serif" onclick="prevCard()">← Anterior</button>
+    <button class="card-nav button btn-flip" style="padding:10px 20px;border-radius:22px;border:none;font-size:15px;font-weight:700;cursor:pointer;background:#3abf9e;color:white;font-family:'Nunito',sans-serif;box-shadow:0 4px 12px rgba(58,191,158,0.3)" onclick="flipCard()">↕ Girar</button>
+    <button class="card-nav button btn-next" style="padding:10px 20px;border-radius:22px;border:none;font-size:15px;font-weight:700;cursor:pointer;background:#e8728a;color:white;font-family:'Nunito',sans-serif;box-shadow:0 4px 12px rgba(200,80,120,0.3)" onclick="nextCard()">Siguiente →</button>
+  </div>
+  <div class="card-actions">
+    <button class="card-action-btn btn-known" onclick="markKnown()">✅ Dominada</button>
+    <button class="card-action-btn btn-again" onclick="markAgain()">🔁 Repasar</button>
+  </div>
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total</span></div>
+    <div class="stat-item"><span class="stat-num" id="statMastered">0</span><span class="stat-label">Dominadas</span></div>
+    <div class="stat-item"><span class="stat-num" id="statRemain">0</span><span class="stat-label">Pendientes</span></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+//  DATA — All lessons L1–L30
+// ═══════════════════════════════════════
+const lessons = [
+ {
+  num:1, title:"だい１か — Presentaciones",
+  phrases:[
+   {jp:"わたしはマイク・ミラーです。",fg:"わたしはマイク・ミラーです。",rm:"Watashi wa Maiku Miraa desu.",es:"Yo soy Mike Miller."},
+   {jp:"わたしはかいしゃいんです。",fg:"わたしはかいしゃいんです。",rm:"Watashi wa kaishain desu.",es:"Soy empleado de empresa."},
+   {jp:"わたしはがくせいじゃありません。",fg:"わたしはがくせいじゃありません。",rm:"Watashi wa gakusei ja arimasen.",es:"No soy estudiante."},
+   {jp:"わたしはIMCのしゃいんです。",fg:"わたしはIMCのしゃいんです。",rm:"Watashi wa IMC no shain desu.",es:"Soy empleado de IMC."},
+   {jp:"あのひとはだれですか。",fg:"あのひとはだれですか。",rm:"Ano hito wa dare desu ka.",es:"¿Quién es aquella persona?"},
+   {jp:"マリアさんはスペイン人です。",fg:"マリアさんはスペインじんです。",rm:"Maria-san wa Supein-jin desu.",es:"María es española."},
+   {jp:"ホセさんもスペイン人です。",fg:"ホセさんもスペインじんです。",rm:"Hose-san mo Supein-jin desu.",es:"José también es español."},
+   {jp:"ハビさんはコンプルテンセ大学の学生です。",fg:"ハビさんはコンプルテンセだいがくのがくせいです。",rm:"Habi-san wa Konpurutense daigaku no gakusei desu.",es:"Javi es estudiante de la Universidad Complutense."},
+   {jp:"ハイメさんはなんさいですか。",fg:"ハイメさんはなんさいですか。",rm:"Haime-san wa nansai desu ka.",es:"¿Cuántos años tiene Jaime?"},
+   {jp:"テレサちゃんは８さいです。",fg:"テレサちゃんは８さいです。",rm:"Teresa-chan wa hassai desu.",es:"Teresita tiene 8 años."},
+  ]
+ },
+ {
+  num:2, title:"だい２か — Cosas y objetos",
+  phrases:[
+   {jp:"これは何ですか。",fg:"これはなんですか。",rm:"Kore wa nan desu ka.",es:"¿Qué es esto?"},
+   {jp:"それはなんですか。",fg:"それはなんですか。",rm:"Sore wa nan desu ka.",es:"¿Qué es eso?"},
+   {jp:"これはえんぴつです。",fg:"これはえんぴつです。",rm:"Kore wa enpitsu desu.",es:"Esto es un lápiz."},
+   {jp:"それは本ですか、ざっしですか。",fg:"それはほんですか、ざっしですか。",rm:"Sore wa hon desu ka, zasshi desu ka.",es:"¿Eso es un libro o una revista?"},
+   {jp:"これはだれのですか。",fg:"これはだれのですか。",rm:"Kore wa dare no desu ka.",es:"¿De quién es esto?"},
+   {jp:"ホセさんのです。",fg:"ホセさんのです。",rm:"Hose-san no desu.",es:"Es de José."},
+   {jp:"あのカメラはだれのですか。",fg:"あのカメラはだれのですか。",rm:"Ano kamera wa dare no desu ka.",es:"¿De quién es aquella cámara?"},
+   {jp:"あれは日本語の本です。",fg:"あれはにほんごのほんです。",rm:"Are wa nihongo no hon desu.",es:"Aquello es un libro de japonés."},
+   {jp:"これはあなたのかさですか。",fg:"これはあなたのかさですか。",rm:"Kore wa anata no kasa desu ka.",es:"¿Es este paraguas suyo?"},
+   {jp:"わたしのです。",fg:"わたしのです。",rm:"Watashi no desu.",es:"Es mío."},
+   {jp:"はい、そうです。",fg:"はい、そうです。",rm:"Hai, sō desu.",es:"Sí, así es."},
+   {jp:"いいえ、ちがいます。",fg:"いいえ、ちがいます。",rm:"Iie, chigaimasu.",es:"No, no lo es."},
+   {jp:"どうぞ。",fg:"どうぞ。",rm:"Dōzo.",es:"Adelante / Aquí tiene."},
+   {jp:"おせわになります。",fg:"おせわになります。",rm:"Osewa ni narimasu.",es:"Le agradezco de antemano su apoyo."},
+  ]
+ },
+ {
+  num:3, title:"だい３か — Lugares y precios",
+  phrases:[
+   {jp:"ここはきょうしつです。",fg:"ここはきょうしつです。",rm:"Koko wa kyōshitsu desu.",es:"Aquí está el aula."},
+   {jp:"ここはどこですか。",fg:"ここはどこですか。",rm:"Koko wa doko desu ka.",es:"¿Dónde es aquí?"},
+   {jp:"トイレはどこですか。",fg:"トイレはどこですか。",rm:"Toire wa doko desu ka.",es:"¿Dónde está el baño?"},
+   {jp:"あそこです。",fg:"あそこです。",rm:"Asoko desu.",es:"Está allí."},
+   {jp:"エレベーターはそこです。",fg:"エレベーターはそこです。",rm:"Erebētā wa soko desu.",es:"El ascensor está ahí."},
+   {jp:"これはどこのくるまですか。",fg:"これはどこのくるまですか。",rm:"Kore wa doko no kuruma desu ka.",es:"¿De dónde es este coche?"},
+   {jp:"ドイツのです。",fg:"ドイツのです。",rm:"Doitsu no desu.",es:"Es de Alemania."},
+   {jp:"日本のじゃありません。",fg:"にほんのじゃありません。",rm:"Nihon no ja arimasen.",es:"No es de Japón."},
+   {jp:"これはいくらですか。",fg:"これはいくらですか。",rm:"Kore wa ikura desu ka.",es:"¿Cuánto es esto?"},
+   {jp:"そのネクタイはいくらですか。",fg:"そのネクタイはいくらですか。",rm:"Sono nekutai wa ikura desu ka.",es:"¿Cuánto es esa corbata?"},
+   {jp:"1500えんです。",fg:"せんごひゃくえんです。",rm:"Sengohyaku en desu.",es:"Son 1500 yenes."},
+   {jp:"ミラーさんのくるまはどこですか。",fg:"ミラーさんのくるまはどこですか。",rm:"Miraa-san no kuruma wa doko desu ka.",es:"¿Dónde está el coche de Miller?"},
+  ]
+ },
+ {
+  num:4, title:"だい４か — Hora y días",
+  phrases:[
+   {jp:"今なんじですか。",fg:"いまなんじですか。",rm:"Ima nanji desu ka.",es:"¿Qué hora es ahora?"},
+   {jp:"４じはんです。",fg:"よじはんです。",rm:"Yoji han desu.",es:"Son las 4 y media."},
+   {jp:"ぎんこうは何じから何じまでですか。",fg:"ぎんこうはなんじからなんじまでですか。",rm:"Ginkō wa nanji kara nanji made desu ka.",es:"¿Desde qué hora hasta qué hora está el banco?"},
+   {jp:"今日は何ようびですか。",fg:"きょうはなんようびですか。",rm:"Kyō wa nan-yōbi desu ka.",es:"¿Qué día de la semana es hoy?"},
+   {jp:"にちようびです。",fg:"にちようびです。",rm:"Nichiyōbi desu.",es:"Es domingo."},
+   {jp:"マリアさんはげつようびからきんようびまではたらきます。",fg:"マリアさんはげつようびからきんようびまではたらきます。",rm:"Maria-san wa getsuyōbi kara kin'yōbi made hatarakimasu.",es:"María trabaja de lunes a viernes."},
+   {jp:"けさ何じにおきましたか。",fg:"けさなんじにおきましたか。",rm:"Kesa nanji ni okimashita ka.",es:"¿A qué hora se levantó esta mañana?"},
+   {jp:"きのう何じにねましたか。",fg:"きのうなんじにねましたか。",rm:"Kinō nanji ni nemashita ka.",es:"¿Ayer a qué hora se acostó?"},
+   {jp:"あしたべんきょうしますか。",fg:"あしたべんきょうしますか。",rm:"Ashita benkyō shimasu ka.",es:"¿Estudia mañana?"},
+   {jp:"きのうははたらきませんでした。",fg:"きのうははたらきませんでした。",rm:"Kinō wa hatarakimasen deshita.",es:"Ayer no trabajé."},
+   {jp:"としょかんはやすみです。",fg:"としょかんはやすみです。",rm:"Toshokan wa yasumi desu.",es:"La biblioteca está cerrada."},
+   {jp:"まいにちべんきょうしますか。",fg:"まいにちべんきょうしますか。",rm:"Mainichi benkyō shimasu ka.",es:"¿Estudia cada día?"},
+  ]
+ },
+ {
+  num:5, title:"だい５か — Ir y venir",
+  phrases:[
+   {jp:"どこへいきますか。",fg:"どこへいきますか。",rm:"Doko e ikimasu ka.",es:"¿A dónde va?"},
+   {jp:"スーパーへいきます。",fg:"スーパーへいきます。",rm:"Sūpā e ikimasu.",es:"Voy al supermercado."},
+   {jp:"だれといきましたか。",fg:"だれといきましたか。",rm:"Dare to ikimashita ka.",es:"¿Con quién fue?"},
+   {jp:"ともだちといきました。",fg:"ともだちといきました。",rm:"Tomodachi to ikimashita.",es:"Fui con amigos."},
+   {jp:"何できましたか。",fg:"なにできましたか。",rm:"Nani de kimashita ka.",es:"¿En qué vino?"},
+   {jp:"ちかてつできました。",fg:"ちかてつできました。",rm:"Chikatetsu de kimashita.",es:"Vine en metro."},
+   {jp:"きのうかいしゃへいきませんでした。",fg:"きのうかいしゃへいきませんでした。",rm:"Kinō kaisha e ikimasen deshita.",es:"Ayer no fui a la empresa."},
+   {jp:"いつ国へかえりますか。",fg:"いつくにへかえりますか。",rm:"Itsu kuni e kaerimasu ka.",es:"¿Cuándo regresa a su país?"},
+   {jp:"らいしゅうかえります。",fg:"らいしゅうかえります。",rm:"Raishū kaerimasu.",es:"Regreso la semana que viene."},
+   {jp:"きょうは何日ですか。",fg:"きょうはなんにちですか。",rm:"Kyō wa nan-nichi desu ka.",es:"¿Qué día del mes es hoy?"},
+   {jp:"たんじょうびはいつですか。",fg:"たんじょうびはいつですか。",rm:"Tanjōbi wa itsu desu ka.",es:"¿Cuándo es tu cumpleaños?"},
+   {jp:"一月１日です。",fg:"いちがつついたちです。",rm:"Ichigatsu tsuitachi desu.",es:"El 1 de enero."},
+  ]
+ },
+ {
+  num:6, title:"だい６か — Comer y comprar",
+  phrases:[
+   {jp:"パンをたべました。",fg:"パンをたべました。",rm:"Pan o tabemashita.",es:"Comí pan."},
+   {jp:"にくをたべません。",fg:"にくをたべません。",rm:"Niku o tabemasen.",es:"No como carne."},
+   {jp:"何をたべましたか。",fg:"なにをたべましたか。",rm:"Nani o tabemashita ka.",es:"¿Qué comió?"},
+   {jp:"何もたべませんでした。",fg:"なにもたべませんでした。",rm:"Nani mo tabemasen deshita.",es:"No comí nada."},
+   {jp:"くだものとさかなをかいました。",fg:"くだものとさかなをかいました。",rm:"Kudamono to sakana o kaimashita.",es:"Compré frutas y pescado."},
+   {jp:"どこでかいましたか。",fg:"どこでかいましたか。",rm:"Doko de kaimashita ka.",es:"¿Dónde compró?"},
+   {jp:"スーパーでかいました。",fg:"スーパーでかいました。",rm:"Sūpā de kaimashita.",es:"Compré en el supermercado."},
+   {jp:"まいにちしんぶんをよみますか。",fg:"まいにちしんぶんをよみますか。",rm:"Mainichi shinbun o yomimasu ka.",es:"¿Lee periódico cada día?"},
+   {jp:"いっしょにコーヒーをのみませんか。",fg:"いっしょにコーヒーをのみませんか。",rm:"Issho ni kōhī o nomimasen ka.",es:"¿No bebemos un café juntos?"},
+   {jp:"いいですね。のみましょう。",fg:"いいですね。のみましょう。",rm:"Ii desu ne. Nomimashō.",es:"¡Buena idea! Bebamos."},
+   {jp:"どようび何をしましたか。",fg:"どようびなにをしましたか。",rm:"Doyōbi nani o shimashita ka.",es:"¿Qué hizo el sábado?"},
+   {jp:"ともだちとビールをのみました。",fg:"ともだちとビールをのみました。",rm:"Tomodachi to bīru o nomimashita.",es:"Bebí cerveza con amigos."},
+   {jp:"サッカーをしますか。",fg:"サッカーをしますか。",rm:"Sakkā o shimasu ka.",es:"¿Juega al fútbol?"},
+   {jp:"はい、ときどきします。",fg:"はい、ときどきします。",rm:"Hai, tokidoki shimasu.",es:"Sí, juego de vez en cuando."},
+  ]
+ },
+ {
+  num:7, title:"だい７か — Dar y recibir",
+  phrases:[
+   {jp:"はしでたべます。",fg:"はしでたべます。",rm:"Hashi de tabemasu.",es:"Como con palillos."},
+   {jp:"何でたべますか。",fg:"なにでたべますか。",rm:"Nani de tabemasu ka.",es:"¿Con qué come?"},
+   {jp:"にほんごでにっきをかきます。",fg:"にほんごでにっきをかきます。",rm:"Nihongo de nikki o kakimasu.",es:"Escribo el diario en japonés."},
+   {jp:"さとうさんにチョコレートをあげます。",fg:"さとうさんにチョコレートをあげます。",rm:"Satō-san ni chokoreeto o agemasu.",es:"Le regalo chocolate a Satou."},
+   {jp:"だれに本をあげましたか。",fg:"だれにほんをあげましたか。",rm:"Dare ni hon o agemashita ka.",es:"¿A quién le regaló el libro?"},
+   {jp:"だれにCDをもらいましたか。",fg:"だれにCDをもらいましたか。",rm:"Dare ni CD o moraimashita ka.",es:"¿De quién recibió el CD?"},
+   {jp:"サントスさんにもらいました。",fg:"サントスさんにもらいました。",rm:"Santosu-san ni moraimashita.",es:"Lo recibí de Santos."},
+   {jp:"もうたべましたか。",fg:"もうたべましたか。",rm:"Mō tabemashita ka.",es:"¿Ya comió?"},
+   {jp:"はい、もういきました。",fg:"はい、もういきました。",rm:"Hai, mō ikimashita.",es:"Sí, ya fui."},
+   {jp:"いいえ、まだです。",fg:"いいえ、まだです。",rm:"Iie, mada desu.",es:"No, todavía no."},
+   {jp:"ごめんください。",fg:"ごめんください。",rm:"Gomen kudasai.",es:"Permiso. (al entrar)"},
+   {jp:"いらっしゃいませ。",fg:"いらっしゃいませ。",rm:"Irasshaimase.",es:"Bienvenido."},
+   {jp:"いただきます。",fg:"いただきます。",rm:"Itadakimasu.",es:"Que aproveche. (antes de comer)"},
+  ]
+ },
+ {
+  num:8, title:"だい８か — Adjetivos",
+  phrases:[
+   {jp:"このまちはきれいです。",fg:"このまちはきれいです。",rm:"Kono machi wa kirei desu.",es:"Esta ciudad es bonita."},
+   {jp:"ミラーさんはいそがしいです。",fg:"ミラーさんはいそがしいです。",rm:"Miraa-san wa isogashii desu.",es:"Miller está ocupado."},
+   {jp:"サントスさんはげんきじゃありません。",fg:"サントスさんはげんきじゃありません。",rm:"Santosu-san wa genki ja arimasen.",es:"Santos no está bien."},
+   {jp:"きょうはあまりさむくないです。",fg:"きょうはあまりさむくないです。",rm:"Kyō wa amari samuku nai desu.",es:"Hoy no hace mucho frío."},
+   {jp:"マドリードのちかてつはべんりですか。",fg:"マドリードのちかてつはべんりですか。",rm:"Madoriido no chikatetsu wa benri desu ka.",es:"¿Es útil el metro de Madrid?"},
+   {jp:"しごとはどうですか。",fg:"しごとはどうですか。",rm:"Shigoto wa dō desu ka.",es:"¿Qué tal el trabajo?"},
+   {jp:"いそがしいです。",fg:"いそがしいです。",rm:"Isogashii desu.",es:"Estoy ocupado."},
+   {jp:"バルセロナはどんなまちですか。",fg:"バルセロナはどんなまちですか。",rm:"Baruserona wa donna machi desu ka.",es:"¿Qué clase de ciudad es Barcelona?"},
+   {jp:"にぎやかなまちです。",fg:"にぎやかなまちです。",rm:"Nigiyaka na machi desu.",es:"Es una ciudad animada."},
+   {jp:"日本のたべものはどうですか。",fg:"にほんのたべものはどうですか。",rm:"Nihon no tabemono wa dō desu ka.",es:"¿Cómo es la comida de Japón?"},
+   {jp:"とてもおいしいですが、たかいです。",fg:"とてもおいしいですが、たかいです。",rm:"Totemo oishii desu ga, takai desu.",es:"Está muy deliciosa pero cara."},
+   {jp:"いいえ、けっこうです。",fg:"いいえ、けっこうです。",rm:"Iie, kekkō desu.",es:"No, gracias."},
+  ]
+ },
+ {
+  num:9, title:"だい９か — Gustos y preferencias",
+  phrases:[
+   {jp:"わたしはえいががすきです。",fg:"わたしはえいががすきです。",rm:"Watashi wa eiga ga suki desu.",es:"Me gusta el cine."},
+   {jp:"カラオケがすきじゃありません。",fg:"カラオケがすきじゃありません。",rm:"Karaoke ga suki ja arimasen.",es:"No me gusta el karaoke."},
+   {jp:"サントスさんはサッカーがじょうずです。",fg:"サントスさんはサッカーがじょうずです。",rm:"Santosu-san wa sakkā ga jōzu desu.",es:"Santos juega bien al fútbol."},
+   {jp:"ミラーさんはりょうりがへたです。",fg:"ミラーさんはりょうりがへたです。",rm:"Miraa-san wa ryōri ga heta desu.",es:"Miller cocina mal."},
+   {jp:"えいごがわかります。",fg:"えいごがわかります。",rm:"Eigo ga wakarimasu.",es:"Entiendo inglés."},
+   {jp:"ドイツごがわかりますか。",fg:"ドイツごがわかりますか。",rm:"Doitsu-go ga wakarimasu ka.",es:"¿Entiende alemán?"},
+   {jp:"いいえ、わかりません。",fg:"いいえ、わかりません。",rm:"Iie, wakarimasen.",es:"No, no entiendo."},
+   {jp:"おかねがあります。",fg:"おかねがあります。",rm:"Okane ga arimasu.",es:"Tengo dinero."},
+   {jp:"やくそくがあります。",fg:"やくそくがあります。",rm:"Yakusoku ga arimasu.",es:"Tengo cita."},
+   {jp:"じかんがありませんから、りょこうをしません。",fg:"じかんがありませんから、りょこうをしません。",rm:"Jikan ga arimasen kara, ryokō o shimasen.",es:"Como no tengo tiempo, no viajo."},
+   {jp:"どうしてカラオケがすきじゃありませんか。",fg:"どうしてカラオケがすきじゃありませんか。",rm:"Dōshite karaoke ga suki ja arimasen ka.",es:"¿Por qué no le gusta el karaoke?"},
+   {jp:"あのえいがはぜんぜんおもしろくないです。",fg:"あのえいがはぜんぜんおもしろくないです。",rm:"Ano eiga wa zenzen omoshiroku nai desu.",es:"Aquella peli no es nada interesante."},
+  ]
+ },
+ {
+  num:10, title:"だい１０か — Hay / Está",
+  phrases:[
+   {jp:"あそこにでんわがあります。",fg:"あそこにでんわがあります。",rm:"Asoko ni denwa ga arimasu.",es:"Hay un teléfono allí."},
+   {jp:"そこに何がありますか。",fg:"そこになにがありますか。",rm:"Soko ni nani ga arimasu ka.",es:"¿Qué hay ahí?"},
+   {jp:"山田さんは家にいます。",fg:"やまださんはいえにいます。",rm:"Yamada-san wa ie ni imasu.",es:"Yamada está en casa."},
+   {jp:"えきのまえにタクシーのりばがあります。",fg:"えきのまえにタクシーのりばがあります。",rm:"Eki no mae ni takushī noriba ga arimasu.",es:"Hay una parada de taxi delante de la estación."},
+   {jp:"ゆうびんきょくのとなりにぎんこうがあります。",fg:"ゆうびんきょくのとなりにぎんこうがあります。",rm:"Yūbinkyoku no tonari ni ginkō ga arimasu.",es:"Hay un banco al lado de Correos."},
+   {jp:"家にだれかいますか。",fg:"いえにだれかいますか。",rm:"Ie ni dare ka imasu ka.",es:"¿Hay alguien en casa?"},
+   {jp:"だれもいません。",fg:"だれもいません。",rm:"Dare mo imasen.",es:"No hay nadie."},
+   {jp:"ミラーさんはどこにいますか。",fg:"ミラーさんはどこにいますか。",rm:"Miraa-san wa doko ni imasu ka.",es:"¿Dónde está Miller?"},
+   {jp:"本やは花やとレストランのあいだにあります。",fg:"ほんやははなやとレストランのあいだにあります。",rm:"Hon-ya wa hana-ya to resutoran no aida ni arimasu.",es:"La librería está entre la floristería y el restaurante."},
+   {jp:"つくえの上に何がありますか。",fg:"つくえのうえになにがありますか。",rm:"Tsukue no ue ni nani ga arimasu ka.",es:"¿Qué hay encima del escritorio?"},
+   {jp:"ここのちかくにカラオケがありますか。",fg:"ここのちかくにカラオケがありますか。",rm:"Koko no chikaku ni karaoke ga arimasu ka.",es:"¿Hay un karaoke cerca?"},
+   {jp:"えきのとなりにあります。",fg:"えきのとなりにあります。",rm:"Eki no tonari ni arimasu.",es:"Está al lado de la estación."},
+  ]
+ },
+ {
+  num:11, title:"だい１１か — Cantidades",
+  phrases:[
+   {jp:"りんごをいくつかいましたか。",fg:"りんごをいくつかいましたか。",rm:"Ringo o ikutsu kaimashita ka.",es:"¿Cuántas manzanas compró?"},
+   {jp:"いつつかいました。",fg:"いつつかいました。",rm:"Itsutsu kaimashita.",es:"Compré cinco."},
+   {jp:"100円のきってを１まいください。",fg:"ひゃくえんのきってをいちまいください。",rm:"Hyaku-en no kitte o ichimai kudasai.",es:"Deme un sello de 100 yenes."},
+   {jp:"かいしゃに何人がいこく人がいますか。",fg:"かいしゃになんにんがいこくじんがいますか。",rm:"Kaisha ni nannin gaikoku-jin ga imasu ka.",es:"¿Cuántos extranjeros hay en la empresa?"},
+   {jp:"二人います。",fg:"ふたりいます。",rm:"Futari imasu.",es:"Hay dos personas."},
+   {jp:"1しゅうかんに何回サッカーをしますか。",fg:"いっしゅうかんになんかいサッカーをしますか。",rm:"Isshūkan ni nankai sakkā o shimasu ka.",es:"¿Cuántas veces a la semana juegas al fútbol?"},
+   {jp:"3回ぐらいします。",fg:"さんかいぐらいします。",rm:"Sankai gurai shimasu.",es:"Unas 3 veces."},
+   {jp:"スペインから日本までどのくらいかかりますか。",fg:"スペインからにほんまでどのくらいかかりますか。",rm:"Supein kara Nihon made dono kurai kakarimasu ka.",es:"¿Cuánto tiempo tarda de España a Japón?"},
+   {jp:"ひこうきで14じかんかかります。",fg:"ひこうきで14じかんかかります。",rm:"Hikōki de jūyon-jikan kakarimasu.",es:"En avión tarda 14 horas."},
+   {jp:"かぞくは何人ですか。",fg:"かぞくはなんにんですか。",rm:"Kazoku wa nannin desu ka.",es:"¿Cuántas personas hay en tu familia?"},
+   {jp:"いいてんきですね。",fg:"いいてんきですね。",rm:"Ii tenki desu ne.",es:"Hace buen tiempo, ¿verdad?"},
+   {jp:"行ってきます。",fg:"いってきます。",rm:"Itte kimasu.",es:"¡Hasta luego! (al salir de casa)"},
+   {jp:"行ってらっしゃい。",fg:"いってらっしゃい。",rm:"Itte rasshai.",es:"¡Hasta luego! (al despedir a alguien)"},
+  ]
+ },
+ {
+  num:12, title:"だい１２か — Pasado y comparativos",
+  phrases:[
+   {jp:"きのうはゆきでした。",fg:"きのうはゆきでした。",rm:"Kinō wa yuki deshita.",es:"Ayer nevó."},
+   {jp:"けさはとてもさむかったです。",fg:"けさはとてもさむかったです。",rm:"Kesa wa totemo samukatta desu.",es:"Esta mañana hacía mucho frío."},
+   {jp:"おいしかったですか。",fg:"おいしかったですか。",rm:"Oishikatta desu ka.",es:"¿Estaba delicioso?"},
+   {jp:"日本はどうでしたか。",fg:"にほんはどうでしたか。",rm:"Nihon wa dō deshita ka.",es:"¿Qué tal fue Japón?"},
+   {jp:"とてもきれいでした。",fg:"とてもきれいでした。",rm:"Totemo kirei deshita.",es:"Era muy bonito."},
+   {jp:"あまりさむくなかったです。",fg:"あまりさむくなかったです。",rm:"Amari samuku nakatta desu.",es:"No hacía mucho frío."},
+   {jp:"しずかじゃありませんでした。",fg:"しずかじゃありませんでした。",rm:"Shizuka ja arimasen deshita.",es:"No estaba tranquilo."},
+   {jp:"とうきょうはおおさかより大きいです。",fg:"とうきょうはおおさかよりおおきいです。",rm:"Tōkyō wa Ōsaka yori ōkii desu.",es:"Tokyo es más grande que Osaka."},
+   {jp:"マドリードとバルセロナとどちらがにぎやかですか。",fg:"マドリードとバルセロナとどちらがにぎやかですか。",rm:"Madoriido to Baruserona to dochira ga nigiyaka desu ka.",es:"¿Madrid o Barcelona, cuál es más animado?"},
+   {jp:"マドリードのほうがにぎやかです。",fg:"マドリードのほうがにぎやかです。",rm:"Madoriido no hō ga nigiyaka desu.",es:"Madrid es más animado."},
+   {jp:"日本りょうりで何が一番すきですか。",fg:"にほんりょうりでなにがいちばんすきですか。",rm:"Nihon ryōri de nani ga ichiban suki desu ka.",es:"¿Qué plato japonés te gusta más?"},
+   {jp:"てんぷらが一番すきです。",fg:"てんぷらがいちばんすきです。",rm:"Tenpura ga ichiban suki desu.",es:"El tempura es lo que más me gusta."},
+   {jp:"ただいま。",fg:"ただいま。",rm:"Tadaima.",es:"Ya estoy en casa."},
+   {jp:"おかえりなさい。",fg:"おかえりなさい。",rm:"Okaeri nasai.",es:"Bienvenido de vuelta."},
+  ]
+ },
+ {
+  num:13, title:"だい１３か — Querer",
+  phrases:[
+   {jp:"車がほしいです。",fg:"くるまがほしいです。",rm:"Kuruma ga hoshii desu.",es:"Quiero un coche."},
+   {jp:"パンがほしくないです。",fg:"パンがほしくないです。",rm:"Pan ga hoshiku nai desu.",es:"No quiero pan."},
+   {jp:"今何が一番ほしいですか。",fg:"いまなにがいちばんほしいですか。",rm:"Ima nani ga ichiban hoshii desu ka.",es:"¿Qué es lo que más quieres ahora?"},
+   {jp:"かぞくに会いたいです。",fg:"かぞくにあいたいです。",rm:"Kazoku ni aitai desu.",es:"Quiero ver a mi familia."},
+   {jp:"ともだちとサッカーがしたいです。",fg:"ともだちとサッカーがしたいです。",rm:"Tomodachi to sakkā ga shitai desu.",es:"Quiero jugar al fútbol con amigos."},
+   {jp:"何をしに行きますか。",fg:"なにをしにいきますか。",rm:"Nani o shi ni ikimasu ka.",es:"¿Qué va a ir a hacer?"},
+   {jp:"食べに行きます。",fg:"たべにいきます。",rm:"Tabe ni ikimasu.",es:"Voy a comer."},
+   {jp:"おんがくをべんきょうしに来ました。",fg:"おんがくをべんきょうしにきました。",rm:"Ongaku o benkyō shi ni kimashita.",es:"Vine a estudiar música."},
+   {jp:"友だちとりょこうに行きたいです。",fg:"ともだちとりょこうにいきたいです。",rm:"Tomodachi to ryokō ni ikitai desu.",es:"Quiero viajar con amigos."},
+   {jp:"あのきっさてんに入りましょう。",fg:"あのきっさてんにはいりましょう。",rm:"Ano kissaten ni hairimashō.",es:"Entremos en aquella cafetería."},
+   {jp:"おなかがすきました。",fg:"おなかがすきました。",rm:"Onaka ga sukimashita.",es:"Tengo hambre."},
+   {jp:"おなかがいっぱいです。",fg:"おなかがいっぱいです。",rm:"Onaka ga ippai desu.",es:"Estoy lleno."},
+   {jp:"のどがかわきました。",fg:"のどがかわきました。",rm:"Nodo ga kawakimashita.",es:"Tengo sed."},
+  ]
+ },
+ {
+  num:14, title:"だい１４か — Por favor / -ています",
+  phrases:[
+   {jp:"でんきをけしてください。",fg:"でんきをけしてください。",rm:"Denki o keshite kudasai.",es:"Apague la luz, por favor."},
+   {jp:"いそいでください。",fg:"いそいでください。",rm:"Isoide kudasai.",es:"Dése prisa, por favor."},
+   {jp:"でんわばんごうをおしえてください。",fg:"でんわばんごうをおしえてください。",rm:"Denwa bangō o oshiete kudasai.",es:"Dígame el número de teléfono, por favor."},
+   {jp:"ゆっくりはなしてください。",fg:"ゆっくりはなしてください。",rm:"Yukkuri hanashite kudasai.",es:"Hable despacio, por favor."},
+   {jp:"ちょっと手つだってください。",fg:"ちょっとてつだってください。",rm:"Chotto tetsudatte kudasai.",es:"Ayúdeme un poco, por favor."},
+   {jp:"今、何をしていますか。",fg:"いま、なにをしていますか。",rm:"Ima, nani o shite imasu ka.",es:"¿Qué está haciendo ahora?"},
+   {jp:"日本ごをべんきょうしています。",fg:"にほんごをべんきょうしています。",rm:"Nihongo o benkyō shite imasu.",es:"Estoy estudiando japonés."},
+   {jp:"テレビをみています。",fg:"テレビをみています。",rm:"Terebi o mite imasu.",es:"Estoy viendo la tele."},
+   {jp:"かいしゃではたらいています。",fg:"かいしゃではたらいています。",rm:"Kaisha de hataraite imasu.",es:"Estoy trabajando en una empresa."},
+   {jp:"えきまでむかえに行きましょうか。",fg:"えきまでむかえにいきましょうか。",rm:"Eki made mukae ni ikimashō ka.",es:"¿Quiere que le vaya a buscar a la estación?"},
+   {jp:"まどをしめましょうか。",fg:"まどをしめましょうか。",rm:"Mado o shimemashō ka.",es:"¿Quiere que cierre la ventana?"},
+   {jp:"すぐ来てください。",fg:"すぐきてください。",rm:"Sugu kite kudasai.",es:"Venga en seguida, por favor."},
+   {jp:"あとでのんでください。",fg:"あとでのんでください。",rm:"Ato de nonde kudasai.",es:"Beba después, por favor."},
+  ]
+ },
+ {
+  num:15, title:"だい１５か — Permiso y prohibición",
+  phrases:[
+   {jp:"このカタログをもらってもいいですか。",fg:"このカタログをもらってもいいですか。",rm:"Kono katarogu o moratte mo ii desu ka.",es:"¿Puedo quedarme con este catálogo?"},
+   {jp:"ここにすわってもいいですか。",fg:"ここにすわってもいいですか。",rm:"Koko ni suwatte mo ii desu ka.",es:"¿Puedo sentarme aquí?"},
+   {jp:"これをかりてもいいですか。",fg:"これをかりてもいいですか。",rm:"Kore o karite mo ii desu ka.",es:"¿Puedo tomar prestado esto?"},
+   {jp:"ここでおさけをのんではいけません。",fg:"ここでおさけをのんではいけません。",rm:"Koko de osake o nonde wa ikemasen.",es:"No se puede beber alcohol aquí."},
+   {jp:"ここでしゃしんをとってはいけません。",fg:"ここでしゃしんをとってはいけません。",rm:"Koko de shashin o totte wa ikemasen.",es:"No se puede hacer fotos aquí."},
+   {jp:"タバコをすってもいいですか。",fg:"タバコをすってもいいですか。",rm:"Tabako o sutte mo ii desu ka.",es:"¿Puedo fumar?"},
+   {jp:"いいえ、いけません。",fg:"いいえ、いけません。",rm:"Iie, ikemasen.",es:"No, no se puede."},
+   {jp:"どこにすんでいますか。",fg:"どこにすんでいますか。",rm:"Doko ni sunde imasu ka.",es:"¿Dónde vive?"},
+   {jp:"マドリードにすんでいます。",fg:"マドリードにすんでいます。",rm:"Madoriido ni sunde imasu.",es:"Vivo en Madrid."},
+   {jp:"マリアさんをしっていますか。",fg:"マリアさんをしっていますか。",rm:"Maria-san o shitte imasu ka.",es:"¿Conoce a María?"},
+   {jp:"はい、しっています。",fg:"はい、しっています。",rm:"Hai, shitte imasu.",es:"Sí, la conozco."},
+   {jp:"けっこんしていません。",fg:"けっこんしていません。",rm:"Kekkon shite imasen.",es:"No estoy casado."},
+   {jp:"車をもっていますか。",fg:"くるまをもっていますか。",rm:"Kuruma o motte imasu ka.",es:"¿Tiene coche?"},
+  ]
+ },
+ {
+  num:16, title:"だい１６か — Forma -て",
+  phrases:[
+   {jp:"あしたとうきょうへ行って、えいがを見て、かいものします。",fg:"あしたとうきょうへいって、えいがをみて、かいものします。",rm:"Ashita Tōkyō e itte, eiga o mite, kaimono shimasu.",es:"Mañana voy a Tokyo, veo una peli y hago compras."},
+   {jp:"はたらいて、ともだちとのみに行って、家へかえりました。",fg:"はたらいて、ともだちとのみにいって、いえへかえりました。",rm:"Hataraite, tomodachi to nomi ni itte, ie e kaerimashita.",es:"Trabajé, fui a beber con amigos y regresé a casa."},
+   {jp:"コンサートへ行ってから、しょくじをしに行きました。",fg:"コンサートへいってから、しょくじをしにいきました。",rm:"Konsaato e itte kara, shokuji o shi ni ikimashita.",es:"Fui al concierto y después fui a comer."},
+   {jp:"このパソコンはかるくて、べんりです。",fg:"このパソコンはかるくて、べんりです。",rm:"Kono pasokon wa karukute, benri desu.",es:"Este ordenador es ligero y útil."},
+   {jp:"おおさかはたべものがおいしいです。",fg:"おおさかはたべものがおいしいです。",rm:"Ōsaka wa tabemono ga oishii desu.",es:"En Osaka se come bien."},
+   {jp:"サラさんは目が大きくて、かみがみじかいです。",fg:"サラさんはめがおおきくて、かみがみじかいです。",rm:"Sara-san wa me ga ōkikute, kami ga mijikai desu.",es:"Sara tiene ojos grandes y pelo corto."},
+   {jp:"ホセさんはわかくて、しんせつです。",fg:"ホセさんはわかくて、しんせつです。",rm:"Hose-san wa wakakute, shinsetsu desu.",es:"José es joven y amable."},
+   {jp:"どうやってかいしゃへ行きますか。",fg:"どうやってかいしゃへいきますか。",rm:"Dō yatte kaisha e ikimasu ka.",es:"¿Cómo va a la empresa?"},
+   {jp:"ソルまでちかてつで行って、それからあるいていきます。",fg:"ソルまでちかてつでいって、それからあるいていきます。",rm:"Soru made chikatetsu de itte, sorekara aruite ikimasu.",es:"Voy hasta Sol en metro y después voy andando."},
+   {jp:"スペインはたべものとワインがゆうめいです。",fg:"スペインはたべものとワインがゆうめいです。",rm:"Supein wa tabemono to wain ga yūmei desu.",es:"España es famosa por la comida y el vino."},
+   {jp:"あのせが高い人です。",fg:"あのせがたかいひとです。",rm:"Ano se ga takai hito desu.",es:"Es aquella persona alta."},
+  ]
+ },
+ {
+  num:17, title:"だい１７か — Obligación y prohibición",
+  phrases:[
+   {jp:"タバコをすわないでください。",fg:"タバコをすわないでください。",rm:"Tabako o suwanaide kudasai.",es:"No fume, por favor."},
+   {jp:"ここでしゃしんをとらないでください。",fg:"ここでしゃしんをとらないでください。",rm:"Koko de shashin o toranaide kudasai.",es:"No haga fotos aquí, por favor."},
+   {jp:"かさをわすれないでください。",fg:"かさをわすれないでください。",rm:"Kasa o wasurenaide kudasai.",es:"No olvide el paraguas, por favor."},
+   {jp:"本をかえさなければなりません。",fg:"ほんをかえさなければなりません。",rm:"Hon o kaesanakereba narimasen.",es:"Tengo que devolver el libro."},
+   {jp:"くすりをのまなければなりませんか。",fg:"くすりをのまなければなりませんか。",rm:"Kusuri o nomanakereba narimasen ka.",es:"¿Tiene que tomar la medicina?"},
+   {jp:"月ようびまでにしゅくだいをしなければなりません。",fg:"げつようびまでにしゅくだいをしなければなりません。",rm:"Getsuyōbi made ni shukudai o shinakereba narimasen.",es:"Tengo que hacer los deberes antes del lunes."},
+   {jp:"くつをぬがなくてもいいです。",fg:"くつをぬがなくてもいいです。",rm:"Kutsu o nuganakute mo ii desu.",es:"No hace falta quitarse los zapatos."},
+   {jp:"あしたは来なくてもいいですか。",fg:"あしたはこなくてもいいですか。",rm:"Ashita wa konakute mo ii desu ka.",es:"¿No hace falta que venga mañana?"},
+   {jp:"そこに入らないでください。",fg:"そこにはいらないでください。",rm:"Soko ni hairanaide kudasai.",es:"No entre ahí, por favor."},
+   {jp:"どうしましたか。",fg:"どうしましたか。",rm:"Dō shimashita ka.",es:"¿Qué le ha pasado?"},
+   {jp:"あたまがいたいです。",fg:"あたまがいたいです。",rm:"Atama ga itai desu.",es:"Me duele la cabeza."},
+   {jp:"おだいじに。",fg:"おだいじに。",rm:"Odaiji ni.",es:"Cuídese."},
+  ]
+ },
+ {
+  num:18, title:"だい１８か — Poder / こと",
+  phrases:[
+   {jp:"ミラーさんは日本ごができます。",fg:"ミラーさんはにほんごができます。",rm:"Miraa-san wa nihongo ga dekimasu.",es:"Miller sabe japonés."},
+   {jp:"りょうりができますか。",fg:"りょうりができますか。",rm:"Ryōri ga dekimasu ka.",es:"¿Sabe cocinar?"},
+   {jp:"ピアノをひくことができます。",fg:"ピアノをひくことができます。",rm:"Piano o hiku koto ga dekimasu.",es:"Sé tocar el piano."},
+   {jp:"ここでホテルのよやくができます。",fg:"ここでホテルのよやくができます。",rm:"Koko de hoteru no yoyaku ga dekimasu.",es:"Aquí se puede reservar hotel."},
+   {jp:"どこできっぷをかうことができますか。",fg:"どこできっぷをかうことができますか。",rm:"Doko de kippu o kau koto ga dekimasu ka.",es:"¿Dónde puedo comprar el billete?"},
+   {jp:"しゅみは何ですか。",fg:"しゅみはなんですか。",rm:"Shumi wa nan desu ka.",es:"¿Cuál es su hobby?"},
+   {jp:"しゃしんをとることです。",fg:"しゃしんをとることです。",rm:"Shashin o toru koto desu.",es:"Es hacer fotos."},
+   {jp:"カードではらうことができますか。",fg:"カードではらうことができますか。",rm:"Kādo de harau koto ga dekimasu ka.",es:"¿Se puede pagar con tarjeta?"},
+   {jp:"たべるまえに手をあらわなければなりません。",fg:"たべるまえにてをあらわなければなりません。",rm:"Taberu mae ni te o arawanakereba narimasen.",es:"Hay que lavarse las manos antes de comer."},
+   {jp:"クリスマスのまえにプレゼントをかいたいです。",fg:"クリスマスのまえにプレゼントをかいたいです。",rm:"Kurisumasu no mae ni purezento o kaitai desu.",es:"Quiero comprar regalos antes de Navidad."},
+   {jp:"日本ではなかなかうまを見ることができません。",fg:"にほんではなかなかうまをみることができません。",rm:"Nihon de wa nakanaka uma o miru koto ga dekimasen.",es:"En Japón no se puede ver caballos fácilmente."},
+   {jp:"ぜひまたあそびに来てください。",fg:"ぜひまたあそびにきてください。",rm:"Zehi mata asobi ni kite kudasai.",es:"Por favor, venga a visitarnos otra vez sin falta."},
+  ]
+ },
+ {
+  num:19, title:"だい１９か — Experiencia / たり",
+  phrases:[
+   {jp:"日本へ行ったことがあります。",fg:"にほんへいったことがあります。",rm:"Nihon e itta koto ga arimasu.",es:"He ido a Japón alguna vez."},
+   {jp:"すしを食べたことがありますか。",fg:"すしをたべたことがありますか。",rm:"Sushi o tabeta koto ga arimasu ka.",es:"¿Ha comido sushi alguna vez?"},
+   {jp:"はい、あります。",fg:"はい、あります。",rm:"Hai, arimasu.",es:"Sí, lo he comido."},
+   {jp:"いいえ、ありません。",fg:"いいえ、ありません。",rm:"Iie, arimasen.",es:"No, no lo he comido."},
+   {jp:"休みの日何をしますか。",fg:"やすみのひなにをしますか。",rm:"Yasumi no hi nani o shimasu ka.",es:"¿Qué hace el día libre?"},
+   {jp:"おんがくをきいたり、本をよんだりします。",fg:"おんがくをきいたり、ほんをよんだりします。",rm:"Ongaku o kiitari, hon o yondari shimasu.",es:"Escucho música, leo libros, etc."},
+   {jp:"イタリアでうまにのったことがあります。",fg:"イタリアでうまにのったことがあります。",rm:"Itaria de uma ni notta koto ga arimasu.",es:"He montado a caballo en Italia."},
+   {jp:"日よう日はテニスをしたり、ともだちとワインをのみに行ったりしました。",fg:"にちようびはテニスをしたり、ともだちとワインをのみにいったりしました。",rm:"Nichiyōbi wa tenisu o shitari, tomodachi to wain o nomi ni ittari shimashita.",es:"El domingo jugué al tenis, fui a tomar vino con amigos, etc."},
+   {jp:"あつくなりました。",fg:"あつくなりました。",rm:"Atsuku narimashita.",es:"Se ha intensificado el calor."},
+   {jp:"もう元気になりましたか。",fg:"もうげんきになりましたか。",rm:"Mō genki ni narimashita ka.",es:"¿Ya estás bien?"},
+   {jp:"来月３０さいになります。",fg:"らいげつ30さいになります。",rm:"Raigetsu sanjussai ni narimasu.",es:"El mes que viene cumplo 30 años."},
+   {jp:"タバコは体によくないです。",fg:"タバコはからだによくないです。",rm:"Tabako wa karada ni yokunai desu.",es:"El tabaco no es bueno para la salud."},
+  ]
+ },
+ {
+  num:20, title:"だい２０か — Forma casual",
+  phrases:[
+   {jp:"どこ行く？",fg:"どこいく？",rm:"Doko iku?",es:"¿A dónde vas?"},
+   {jp:"どこも行かない。",fg:"どこもいかない。",rm:"Doko mo ikanai.",es:"No voy a ningún sitio."},
+   {jp:"もう食べた？",fg:"もうたべた？",rm:"Mō tabeta?",es:"¿Ya has comido?"},
+   {jp:"まだ食べていない。",fg:"まだたべていない。",rm:"Mada tabete inai.",es:"Todavía no he comido."},
+   {jp:"きのうはたらかなかった。",fg:"きのうはたらかなかった。",rm:"Kinō hatarakanakatta.",es:"Ayer no trabajé."},
+   {jp:"さむい？",fg:"さむい？",rm:"Samui?",es:"¿Tienes frío?"},
+   {jp:"さむくない。",fg:"さむくない。",rm:"Samuku nai.",es:"No tengo frío."},
+   {jp:"しずかだった。",fg:"しずかだった。",rm:"Shizuka datta.",es:"Estaba tranquilo."},
+   {jp:"しずかじゃなかった。",fg:"しずかじゃなかった。",rm:"Shizuka ja nakatta.",es:"No estaba tranquilo."},
+   {jp:"きのうは雨だった。",fg:"きのうはあめだった。",rm:"Kinō wa ame datta.",es:"Ayer llovió."},
+   {jp:"たべたい？",fg:"たべたい？",rm:"Tabetai?",es:"¿Quieres comer?"},
+   {jp:"何している？",fg:"なにしてる？",rm:"Nani shiteru?",es:"¿Qué estás haciendo?"},
+   {jp:"行かなければならない？",fg:"いかなければならない？",rm:"Ikanakereba naranai?",es:"¿Tienes que ir?"},
+   {jp:"おおさか行ったことある？",fg:"おおさかいったことある？",rm:"Ōsaka itta koto aru?",es:"¿Has ido a Osaka?"},
+   {jp:"ほしい？",fg:"ほしい？",rm:"Hoshii?",es:"¿Lo quieres?"},
+  ]
+ },
+ {
+  num:22, title:"だい２２か — と思います / 関係節",
+  phrases:[
+   {jp:"あした雨がふると思いますか。",fg:"あしたあめがふるとおもいますか。",rm:"Ashita ame ga furu to omoimasu ka.",es:"¿Cree que llueve mañana?"},
+   {jp:"そう思います。",fg:"そうおもいます。",rm:"Sō omoimasu.",es:"Creo que sí."},
+   {jp:"ミラーさんは来ないと思います。",fg:"ミラーさんはこないとおもいます。",rm:"Miraa-san wa konai to omoimasu.",es:"Creo que Miller no viene."},
+   {jp:"早く家に帰らなければならないと思います。",fg:"はやくいえにかえらなければならないとおもいます。",rm:"Hayaku ie ni kaeranakereba naranai to omoimasu.",es:"Creo que tengo que regresar a casa pronto."},
+   {jp:"日本についてどう思いますか。",fg:"にほんについてどうおもいますか。",rm:"Nihon ni tsuite dō omoimasu ka.",es:"¿Qué piensa sobre Japón?"},
+   {jp:"母にしごとをやめると言いました。",fg:"ははにしごとをやめるといいました。",rm:"Haha ni shigoto o yameru to iimashita.",es:"Le dije a mi madre que dejo el trabajo."},
+   {jp:"ミラーさんは来月東京へ行くと言いました。",fg:"ミラーさんはらいげつとうきょうへいくといいました。",rm:"Miraa-san wa raigetsu Tōkyō e iku to iimashita.",es:"Miller dijo que va a Tokyo el mes que viene."},
+   {jp:"これは子どもがよむ本です。",fg:"これはこどもがよむほんです。",rm:"Kore wa kodomo ga yomu hon desu.",es:"Este es el libro que leen los niños."},
+   {jp:"それはパリでかった時計ですか。",fg:"それはパリでかったとけいですか。",rm:"Sore wa Pari de katta tokei desu ka.",es:"¿Ese es el reloj que compró en París?"},
+   {jp:"えきの近くにある家がほしいです。",fg:"えきのちかくにあるいえがほしいです。",rm:"Eki no chikaku ni aru ie ga hoshii desu.",es:"Quiero una casa que esté cerca de la estación."},
+   {jp:"本を読む時間がありません。",fg:"ほんをよむじかんがありません。",rm:"Hon o yomu jikan ga arimasen.",es:"No tengo tiempo para leer libros."},
+   {jp:"あのメガネをかけている人を知っていますか。",fg:"あのメガネをかけているひとをしっていますか。",rm:"Ano megane o kakete iru hito o shitte imasu ka.",es:"¿Conoce a aquella persona que lleva gafas?"},
+   {jp:"ビールでものみませんか。",fg:"ビールでものみませんか。",rm:"Bīru demo nomimasen ka.",es:"¿Qué tal si tomamos una cerveza?"},
+  ]
+ },
+ {
+  num:23, title:"だい２３か — Tiempo / とき / と",
+  phrases:[
+   {jp:"道をわたる時、車に気をつけます。",fg:"みちをわたるとき、くるまにきをつけます。",rm:"Michi o wataru toki, kuruma ni ki o tsukemasu.",es:"Tengo cuidado con los coches al cruzar la calle."},
+   {jp:"本をかりる時、カードがいります。",fg:"ほんをかりるとき、カードがいります。",rm:"Hon o kariru toki, kādo ga irimasu.",es:"Necesita la tarjeta cuando pide prestado libros."},
+   {jp:"しつもんがわからない時、きいてください。",fg:"しつもんがわからないとき、きいてください。",rm:"Shitsumon ga wakaranai toki, kiite kudasai.",es:"Pregúnteme cuando no entienda la pregunta."},
+   {jp:"ひまな時、あそびに来ませんか。",fg:"ひまなとき、あそびにきませんか。",rm:"Hima na toki, asobi ni kimasen ka.",es:"¿Por qué no viene a visitarme cuando esté libre?"},
+   {jp:"２６さいの時、けっこんしました。",fg:"26さいのとき、けっこんしました。",rm:"Nijūroku-sai no toki, kekkon shimashita.",es:"Me casé cuando tenía 26 años."},
+   {jp:"かいしゃに来る時、マリアさんにあいました。",fg:"かいしゃにくるとき、マリアさんにあいました。",rm:"Kaisha ni kuru toki, Maria-san ni aimashita.",es:"Me crucé con María al venir a la empresa."},
+   {jp:"パリに行く時、かばんをかいます。",fg:"パリにいくとき、かばんをかいます。",rm:"Pari ni iku toki, kaban o kaimasu.",es:"Cuando vaya a París compro un bolso."},
+   {jp:"うちを出る時、でんきをけしてください。",fg:"うちをでるとき、でんきをけしてください。",rm:"Uchi o deru toki, denki o keshite kudasai.",es:"Apague la luz al salir de casa, por favor."},
+   {jp:"このボタンをおすと、おつりが出ます。",fg:"このボタンをおすと、おつりがでます。",rm:"Kono botan o osu to, otsuri ga demasu.",es:"Al presionar este botón sale el cambio."},
+   {jp:"これをまわすと、おとが大きくなります。",fg:"これをまわすと、おとがおおきくなります。",rm:"Kore o mawasu to, oto ga ōkiku narimasu.",es:"Al girar esto sube el volumen."},
+  ]
+ },
+ {
+  num:24, title:"だい２４か — Dar y recibir (avanzado)",
+  phrases:[
+   {jp:"ミラーさんは私にワインをくれました。",fg:"ミラーさんはわたしにワインをくれました。",rm:"Miraa-san wa watashi ni wain o kuremashita.",es:"Miller me dio el vino."},
+   {jp:"このワインはミラーさんがくれました。",fg:"このワインはミラーさんがくれました。",rm:"Kono wain wa Miraa-san ga kuremashita.",es:"Este vino me lo dio Miller."},
+   {jp:"私は山田さんにおおさかへつれて行ってもらいました。",fg:"わたしはやまださんにおおさかへつれていってもらいました。",rm:"Watashi wa Yamada-san ni Ōsaka e tsurete itte moraimashita.",es:"Yamada me acompañó a Osaka (le pedí el favor)."},
+   {jp:"山田さんにひっこしを手つだってもらいました。",fg:"やまださんにひっこしをてつだってもらいました。",rm:"Yamada-san ni hikkoshi o tetsudatte moraimashita.",es:"Yamada me ayudó con la mudanza."},
+   {jp:"山田さんはりょこうのしゃしんを見せてくれました。",fg:"やまださんはりょこうのしゃしんをみせてくれました。",rm:"Yamada-san wa ryokō no shashin o misete kuremashita.",es:"Yamada me mostró fotos del viaje."},
+   {jp:"だれがしゃしんを見せてくれましたか。",fg:"だれがしゃしんをみせてくれましたか。",rm:"Dare ga shashin o misete kuremashita ka.",es:"¿Quién le mostró las fotos?"},
+   {jp:"山田さんに見せてもらいました。",fg:"やまださんにみせてもらいました。",rm:"Yamada-san ni misete moraimashita.",es:"Yamada me las mostró (recibí el favor)."},
+   {jp:"カリナさんに日本ごをおしえてあげます。",fg:"カリナさんににほんごをおしえてあげます。",rm:"Karina-san ni nihongo o oshiete agemasu.",es:"Le enseño japonés a Karina."},
+   {jp:"えきまでカリナさんをおくってあげます。",fg:"えきまでカリナさんをおくってあげます。",rm:"Eki made Karina-san o okutte agemasu.",es:"Acompaño a Karina hasta la estación."},
+  ]
+ },
+ {
+  num:25, title:"だい２５か — Condicional たら / ても",
+  phrases:[
+   {jp:"雨がふったら、行きません。",fg:"あめがふったら、いきません。",rm:"Ame ga futtara, ikimasen.",es:"No voy si llueve."},
+   {jp:"雨がふらなかったら、サッカーをします。",fg:"あめがふらなかったら、サッカーをします。",rm:"Ame ga furanakattara, sakkā o shimasu.",es:"Si no llueve, juego al fútbol."},
+   {jp:"安かったら、かいます。",fg:"やすかったら、かいます。",rm:"Yasukattara, kaimasu.",es:"Compro si es barato."},
+   {jp:"ひまだったら、行きます。",fg:"ひまだったら、いきます。",rm:"Hima dattara, ikimasu.",es:"Voy si estoy libre."},
+   {jp:"ミラーさんが来たら、出かけましょう。",fg:"ミラーさんがきたら、でかけましょう。",rm:"Miraa-san ga kitara, dekakemashō.",es:"Salimos cuando venga Miller."},
+   {jp:"なつ休みになったら、りょこうしたいです。",fg:"なつやすみになったら、りょこうしたいです。",rm:"Natsuyasumi ni nattara, ryokō shitai desu.",es:"Quiero viajar cuando sean las vacaciones de verano."},
+   {jp:"じかんがあったら、何をしたいですか。",fg:"じかんがあったら、なにをしたいですか。",rm:"Jikan ga attara, nani o shitai desu ka.",es:"¿Qué querías hacer si tienes tiempo?"},
+   {jp:"お金がなくても、毎日楽しいです。",fg:"おかねがなくても、まいにちたのしいです。",rm:"Okane ga nakute mo, mainichi tanoshii desu.",es:"Me divierto cada día aunque no tenga dinero."},
+   {jp:"雨がふっても、せんたくします。",fg:"あめがふっても、せんたくします。",rm:"Ame ga futte mo, sentaku shimasu.",es:"Aunque llueva, lavo la ropa."},
+   {jp:"もしお金があったら、何をしたいですか。",fg:"もしおかねがあったら、なにをしたいですか。",rm:"Moshi okane ga attara, nani o shitai desu ka.",es:"Si tuvieras dinero, ¿qué querrías hacer?"},
+   {jp:"高くても、かいます。",fg:"たかくても、かいます。",rm:"Takakute mo, kaimasu.",es:"Compro aunque sea caro."},
+   {jp:"休みの日でも、早くおきます。",fg:"やすみのひでも、はやくおきます。",rm:"Yasumi no hi de mo, hayaku okimasu.",es:"Me levanto pronto aunque sea día libre."},
+  ]
+ },
+ {
+  num:26, title:"だい２６か — んです / explicación",
+  phrases:[
+   {jp:"どこへ行くんですか。",fg:"どこへいくんですか。",rm:"Doko e ikun desu ka.",es:"¿A dónde va?"},
+   {jp:"新しいケータイをかったんですか。",fg:"あたらしいケータイをかったんですか。",rm:"Atarashii kētai o kattan desu ka.",es:"¿Ha comprado un móvil nuevo?"},
+   {jp:"どうしてきのう来なかったんですか。",fg:"どうしてきのうこなかったんですか。",rm:"Dōshite kinō konakattan desu ka.",es:"¿Por qué no vino ayer?"},
+   {jp:"あたまがいたかったんです。",fg:"あたまがいたかったんです。",rm:"Atama ga itakattan desu.",es:"Es que me dolía la cabeza."},
+   {jp:"病気だったんです。",fg:"びょうきだったんです。",rm:"Byōki dattan desu.",es:"Es que estaba enfermo."},
+   {jp:"時間がなかったんです。",fg:"じかんがなかったんです。",rm:"Jikan ga nakattan desu.",es:"Es que no tenía tiempo."},
+   {jp:"大事な用事があるんです。",fg:"だいじなようじがあるんです。",rm:"Daiji na yōji ga arun desu.",es:"Es que tengo algo importante que hacer."},
+   {jp:"つごうが悪いんです。",fg:"つごうがわるいんです。",rm:"Tsugō ga waruín desu.",es:"Es que me viene mal."},
+   {jp:"漢字の書き方をおしえていただけませんか。",fg:"かんじのかきかたをおしえていただけませんか。",rm:"Kanji no kakikata o oshiete itadakemasen ka.",es:"¿Podría enseñarme cómo escribir kanji?"},
+   {jp:"ここへ行きたいんですが、どこでおりたらいいですか。",fg:"ここへいきたいんですが、どこでおりたらいいですか。",rm:"Koko e ikitain desu ga, doko de oritara ii desu ka.",es:"Quiero ir aquí, ¿dónde me tengo que bajar?"},
+   {jp:"だれかに聞いたらいいとおもいますよ。",fg:"だれかにきいたらいいとおもいますよ。",rm:"Dareka ni kiitara ii to omoimasu yo.",es:"Creo que puede preguntarle a alguien."},
+  ]
+ },
+ {
+  num:27, title:"だい２７か — Potencial / しか",
+  phrases:[
+   {jp:"ピアノがひけますか。",fg:"ピアノがひけますか。",rm:"Piano ga hikemasu ka.",es:"¿Sabe tocar el piano?"},
+   {jp:"さしみが食べられません。",fg:"さしみがたべられません。",rm:"Sashimi ga taberaremasen.",es:"No puedo comer sashimi."},
+   {jp:"富士山がみえます。",fg:"ふじさんがみえます。",rm:"Fujisan ga miemasu.",es:"Se ve el monte Fuji."},
+   {jp:"よく聞こえません。",fg:"よくきこえません。",rm:"Yoku kikoemasen.",es:"No se oye bien."},
+   {jp:"ばんごはんができました。",fg:"ばんごはんができました。",rm:"Bangohan ga dekimashita.",es:"La cena está lista."},
+   {jp:"駅の前に新しいレストランができました。",fg:"えきのまえにあたらしいレストランができました。",rm:"Eki no mae ni atarashii resutoran ga dekimashita.",es:"Han construido un restaurante nuevo delante de la estación."},
+   {jp:"日本語が少ししか話せません。",fg:"にほんごがすこししかはなせません。",rm:"Nihongo ga sukoshi shika hanasemasen.",es:"Solo sé hablar un poco de japonés."},
+   {jp:"きのう１じかんしか勉強しませんでした。",fg:"きのう1じかんしかべんきょうしませんでした。",rm:"Kinō ichijikan shika benkyō shimasen deshita.",es:"Ayer solo estudié una hora."},
+   {jp:"サッカーは好きですが、やきゅうは好きじゃありません。",fg:"サッカーはすきですが、やきゅうはすきじゃありません。",rm:"Sakkā wa suki desu ga, yakyū wa suki ja arimasen.",es:"Me gusta el fútbol, pero no el béisbol."},
+   {jp:"お酒が飲めません。",fg:"おさけがのめません。",rm:"Osake ga nomemasen.",es:"No puedo beber sake."},
+  ]
+ },
+ {
+  num:28, title:"だい２８か — ながら / し",
+  phrases:[
+   {jp:"いつも音楽を聞きながら、勉強します。",fg:"いつもおんがくをききながら、べんきょうします。",rm:"Itsumo ongaku o kikinagara, benkyō shimasu.",es:"Siempre estudio escuchando música."},
+   {jp:"アルバイトをしながら、日本語を勉強しています。",fg:"アルバイトをしながら、にほんごをべんきょうしています。",rm:"Arubaito o shinagara, nihongo o benkyō shite imasu.",es:"Estudio japonés mientras trabajo a tiempo parcial."},
+   {jp:"子どものとき、毎日友だちと外であそんでいました。",fg:"こどものとき、まいにちともだちとそとであそんでいました。",rm:"Kodomo no toki, mainichi tomodachi to soto de asonde imashita.",es:"Cuando era niño jugaba fuera con amigos todos los días."},
+   {jp:"すずきさんはピアノもひけるし、歌も歌えるし、ダンスもできます。",fg:"すずきさんはピアノもひけるし、うたもうたえるし、ダンスもできます。",rm:"Suzuki-san wa piano mo hikeru shi, uta mo utaeru shi, dansu mo dekimasu.",es:"Suzuki sabe tocar el piano, cantar y bailar."},
+   {jp:"どうしてアニメが好きなんですか。",fg:"どうしてアニメがすきなんですか。",rm:"Dōshite anime ga suki nan desu ka.",es:"¿Por qué te gustan los anime?"},
+   {jp:"話もおもしろいし、音楽もすてきですから。",fg:"はなしもおもしろいし、おんがくもすてきですから。",rm:"Hanashi mo omoshiroi shi, ongaku mo suteki desu kara.",es:"Porque las historias son interesantes y la música es bonita."},
+   {jp:"ていしょくも安いし、コーヒーもおいしいし。",fg:"ていしょくもやすいし、コーヒーもおいしいし。",rm:"Teishoku mo yasui shi, kōhī mo oishii shi.",es:"El menú del día es barato y el café también está bueno."},
+   {jp:"それで人気があるんですね。",fg:"それでにんきがあるんですね。",rm:"Sorede ninki ga arun desu ne.",es:"Por eso es popular, ¿verdad?"},
+   {jp:"勉強するときは、音楽を聞きません。",fg:"べんきょうするときは、おんがくをききません。",rm:"Benkyō suru toki wa, ongaku o kikimasen.",es:"Cuando estudio, no escucho música."},
+  ]
+ },
+ {
+  num:29, title:"だい２９か — てしまう / Estado",
+  phrases:[
+   {jp:"ドアがあいています。",fg:"ドアがあいています。",rm:"Doa ga aite imasu.",es:"La puerta está abierta."},
+   {jp:"電気が消えています。",fg:"でんきがきえています。",rm:"Denki ga kiete imasu.",es:"La luz está apagada."},
+   {jp:"このふくろはやぶれています。",fg:"このふくろはやぶれています。",rm:"Kono fukuro wa yaburete imasu.",es:"Esta bolsa está rota."},
+   {jp:"そのコップはわれています。",fg:"そのコップはわれています。",rm:"Sono koppu wa warete imasu.",es:"Ese vaso está roto."},
+   {jp:"シュミットさんが持って来たワインはみんなでのんでしまいました。",fg:"シュミットさんがもってきたワインはみんなでのんでしまいました。",rm:"Shumitto-san ga motte kita wain wa minna de nonde shimaimashita.",es:"Nos bebimos entre todos el vino que trajo Schmidt."},
+   {jp:"夜ごはんまでにレポートをかいてしまいます。",fg:"よごはんまでにレポートをかいてしまいます。",rm:"Yoru gohan made ni repōto o kaite shimaimasu.",es:"Terminaré de escribir el informe antes de cenar."},
+   {jp:"どこかでさいふをおとしてしまったんです。",fg:"どこかでさいふをおとしてしまったんです。",rm:"Doko ka de saifu o otoshite shimattan desu.",es:"He perdido la cartera en algún lugar."},
+   {jp:"それはたいへんですね。すぐこうばんに行かないと。",fg:"それはたいへんですね。すぐこうばんにいかないと。",rm:"Sore wa taihen desu ne. Sugu kōban ni ikanai to.",es:"Vaya, qué problema. Tiene que ir pronto a la comisaría."},
+   {jp:"あ、ここにありましたよ。",fg:"あ、ここにありましたよ。",rm:"A, koko ni arimashita yo.",es:"¡Ah, aquí estaba!"},
+  ]
+ },
+ {
+  num:30, title:"だい３０か — てある / ておく / とか",
+  phrases:[
+   {jp:"カレンダーに今月の予定がかいてあります。",fg:"カレンダーにこんげつのよていがかいてあります。",rm:"Karendā ni kongetsu no yotei ga kaite arimasu.",es:"El programa de este mes está escrito en el calendario."},
+   {jp:"写真は引き出しにしまってあります。",fg:"しゃしんはひきだしにしまってあります。",rm:"Shashin wa hikidashi ni shimatte arimasu.",es:"Las fotos están guardadas en el cajón."},
+   {jp:"りょこうのまえに、ホテルをよやくしておきます。",fg:"りょこうのまえに、ホテルをよやくしておきます。",rm:"Ryokō no mae ni, hoteru o yoyaku shite okimasu.",es:"Reservaré hotel antes del viaje."},
+   {jp:"食事のおわったら、おさらをあらっておいてください。",fg:"しょくじのおわったら、おさらをあらっておいてください。",rm:"Shokuji no owattara, osara o aratte oite kudasai.",es:"Deje los platos fregados cuando termine de comer."},
+   {jp:"どんなスポーツが好きですか。",fg:"どんなスポーツがすきですか。",rm:"Donna supōtsu ga suki desu ka.",es:"¿Qué tipo de deportes le gustan?"},
+   {jp:"サッカーとかテニスとか、",fg:"サッカーとかテニスとか、",rm:"Sakkā toka tenisu toka,",es:"Fútbol, tenis, etc..."},
+   {jp:"どこへも行きません。",fg:"どこへもいきません。",rm:"Doko e mo ikimasen.",es:"No voy a ningún lugar."},
+  ]
+ },
+];
+
+// ═══════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════
+let currentLesson = 0; // 0 = all
+let mode = 'list';
+let soundOn = true;
+let mastered = new Set(JSON.parse(localStorage.getItem('jp_mastered')||'[]'));
+let cardIndex = 0;
+let cardFlipped = false;
+let cardDeck = [];
+let searchQuery = '';
+
+function saveProgress() {
+  localStorage.setItem('jp_mastered', JSON.stringify([...mastered]));
+}
+
+// ═══════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════
+function init() {
+  buildTabs();
+  renderList();
+  updateStats();
+}
+
+function buildTabs() {
+  const tabs = document.getElementById('lessonTabs');
+  // All tab
+  let btn = document.createElement('button');
+  btn.className = 'tab-btn active';
+  btn.textContent = '✨ Todas';
+  btn.onclick = () => selectLesson(0);
+  tabs.appendChild(btn);
+  // Per lesson
+  lessons.forEach((l, i) => {
+    let b = document.createElement('button');
+    b.className = 'tab-btn';
+    b.textContent = `L${l.num}`;
+    b.onclick = () => selectLesson(i+1);
+    tabs.appendChild(b);
+  });
+}
+
+function selectLesson(idx) {
+  currentLesson = idx;
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  if (mode === 'list') renderList();
+  else renderCards();
+}
+
+function getActiveLessons() {
+  if (currentLesson === 0) return lessons;
+  return [lessons[currentLesson - 1]];
+}
+
+function getAllPhrases() {
+  return getActiveLessons().flatMap(l => l.phrases.map(p => ({...p, lesson: l.num})));
+}
+
+// ═══════════════════════════════════════
+//  LIST VIEW
+// ═══════════════════════════════════════
+function renderList() {
+  const container = document.getElementById('list-view');
+  const q = searchQuery.toLowerCase();
+  container.innerHTML = '';
+  let count = 0;
+  getActiveLessons().forEach(lesson => {
+    const filtered = lesson.phrases.filter(p =>
+      !q || p.jp.includes(q) || p.rm.toLowerCase().includes(q) ||
+      p.es.toLowerCase().includes(q) || p.fg.includes(q)
+    );
+    if (!filtered.length) return;
+    const section = document.createElement('div');
+    section.className = 'lesson-section';
+    section.innerHTML = `<div class="lesson-title"><span class="num">${lesson.num}</span>${lesson.title}</div>`;
+    filtered.forEach((p, pi) => {
+      const key = `${lesson.num}_${pi}`;
+      const isMastered = mastered.has(key);
+      const card = document.createElement('div');
+      card.className = 'phrase-card' + (isMastered ? ' mastered' : '');
+      card.innerHTML = `
+        <div>
+          <span class="phrase-furigana">${p.fg}</span>
+          <div class="phrase-jp">${p.jp}</div>
+          <div class="phrase-romaji">🔤 ${p.rm}</div>
+          <div class="phrase-es">🇪🇸 ${p.es}</div>
+          <button class="master-btn" onclick="toggleMaster('${key}',this.closest('.phrase-card'))">
+            ${isMastered ? '✅ Dominada' : '⭐ Marcar dominada'}
+          </button>
+        </div>
+        <button class="play-btn" onclick="speak('${p.jp.replace(/'/g,"\\'")}')">▶</button>
+      `;
+      section.appendChild(card);
+      count++;
+    });
+    container.appendChild(section);
+  });
+  if (!count) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:#aaa;font-size:16px">
+      🔍 Sin resultados para "<em>${searchQuery}</em>"</div>`;
+  }
+  updateProgress();
+}
+
+function toggleMaster(key, cardEl) {
+  if (mastered.has(key)) {
+    mastered.delete(key);
+    cardEl.classList.remove('mastered');
+    cardEl.querySelector('.master-btn').textContent = '⭐ Marcar dominada';
+  } else {
+    mastered.add(key);
+    cardEl.classList.add('mastered');
+    cardEl.querySelector('.master-btn').textContent = '✅ Dominada';
+  }
+  saveProgress();
+  updateStats();
+  updateProgress();
+}
+
+function doSearch() {
+  searchQuery = document.getElementById('searchInput').value;
+  renderList();
+}
+
+// ═══════════════════════════════════════
+//  CARDS VIEW
+// ═══════════════════════════════════════
+function renderCards() {
+  if (!cardDeck.length) buildDeck();
+  showCard();
+}
+
+function buildDeck() {
+  cardDeck = getAllPhrases().map((p,i)=>({...p, deckIdx:i}));
+  cardIndex = 0;
+}
+
+function filterUnmastered() {
+  const all = getAllPhrases();
+  const active = getActiveLessons();
+  cardDeck = all.filter((p, i) => {
+    const lesson = active.find(l => l.phrases.some(ph => ph.jp === p.jp));
+    if (!lesson) return true;
+    const pi = lesson.phrases.findIndex(ph => ph.jp === p.jp);
+    const key = `${lesson.num}_${pi}`;
+    return !mastered.has(key);
+  });
+  if (!cardDeck.length) { alert('¡Has dominado todas las frases de esta selección! 🎉'); buildDeck(); }
+  cardIndex = 0;
+  showCard();
+}
+
+function shuffleCards() {
+  buildDeck();
+  for (let i = cardDeck.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+  }
+  cardIndex = 0;
+  showCard();
+}
+
+function showCard() {
+  if (!cardDeck.length) return;
+  const p = cardDeck[cardIndex];
+  cardFlipped = false;
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+
+  document.getElementById('cardFront').innerHTML = `
+    <div class="card-label">🌸 Japonés</div>
+    <div class="card-furigana">${p.fg}</div>
+    <div class="card-japanese">${p.jp}</div>
+    <button class="card-play-btn" onclick="event.stopPropagation();speak('${p.jp.replace(/'/g,"\\'")}')">▶</button>
+    <div class="card-lesson-tag" style="margin-top:12px">Lección ${p.lesson || ''} · Toca para ver español</div>
+  `;
+  document.getElementById('cardBack').innerHTML = `
+    <div class="card-label">🇪🇸 Español</div>
+    <div class="card-spanish">${p.es}</div>
+    <div class="card-romaji" style="margin-top:12px">🔤 ${p.rm}</div>
+    <div class="card-furigana" style="margin-top:6px">${p.fg}</div>
+    <button class="card-play-btn" style="background:linear-gradient(135deg,#3abf9e,#259c80);box-shadow:0 6px 20px rgba(58,191,158,.35)" onclick="event.stopPropagation();speak('${p.jp.replace(/'/g,"\\'")}')">▶</button>
+  `;
+
+  document.getElementById('cardCounter').textContent = `${cardIndex+1} / ${cardDeck.length}`;
+  updateStats();
+}
+
+function flipCard() {
+  cardFlipped = !cardFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', cardFlipped);
+  if (cardFlipped && soundOn) speak(cardDeck[cardIndex].jp);
+}
+
+function nextCard() {
+  if (cardIndex < cardDeck.length - 1) { cardIndex++; showCard(); }
+}
+function prevCard() {
+  if (cardIndex > 0) { cardIndex--; showCard(); }
+}
+
+function markKnown() {
+  const p = cardDeck[cardIndex];
+  const active = getActiveLessons();
+  const lesson = active.find(l => l.phrases.some(ph => ph.jp === p.jp));
+  if (lesson) {
+    const pi = lesson.phrases.findIndex(ph => ph.jp === p.jp);
+    mastered.add(`${lesson.num}_${pi}`);
+    saveProgress();
+  }
+  if (cardIndex < cardDeck.length - 1) nextCard();
+  updateStats();
+  updateProgress();
+}
+
+function markAgain() {
+  nextCard();
+}
+
+// ═══════════════════════════════════════
+//  AUDIO
+// ═══════════════════════════════════════
+function speak(text) {
+  if (!soundOn) return;
+  if (!('speechSynthesis' in window)) { alert('Tu navegador no soporta síntesis de voz.'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = 0.85;
+  u.pitch = 1.1;
+  const voices = window.speechSynthesis.getVoices();
+  const jpVoice = voices.find(v => v.lang.startsWith('ja'));
+  if (jpVoice) u.voice = jpVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const btn = document.getElementById('soundToggle');
+  btn.textContent = soundOn ? '🔊 Audio' : '🔇 Audio';
+  btn.classList.toggle('on', soundOn);
+}
+
+// ═══════════════════════════════════════
+//  MODE
+// ═══════════════════════════════════════
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0 && m==='list') || (i===1 && m==='cards'));
+  });
+  const lv = document.getElementById('list-view');
+  const cv = document.getElementById('card-view');
+  const sw = document.getElementById('searchWrap');
+  if (m === 'list') {
+    lv.style.display = 'block';
+    cv.style.display = 'none';
+    sw.style.display = 'block';
+    renderList();
+  } else {
+    lv.style.display = 'none';
+    cv.style.display = 'flex';
+    sw.style.display = 'none';
+    buildDeck();
+    renderCards();
+  }
+}
+
+// ═══════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════
+function updateStats() {
+  const total = getAllPhrases().length;
+  const dom = [...mastered].filter(k => {
+    const [ln] = k.split('_');
+    return getActiveLessons().some(l => l.num === parseInt(ln));
+  }).length;
+  document.getElementById('progressInfo').textContent = `${dom} / ${total} dominadas`;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statMastered').textContent = dom;
+  document.getElementById('statRemain').textContent = total - dom;
+}
+
+function updateProgress() {
+  const total = getAllPhrases().length;
+  const dom = [...mastered].filter(k => {
+    const [ln] = k.split('_');
+    return getActiveLessons().some(l => l.num === parseInt(ln));
+  }).length;
+  const pct = total ? (dom/total*100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// Load voices async
+window.speechSynthesis.onvoiceschanged = () => {};
+
+init();
+</script>
+</body>
+</html>
